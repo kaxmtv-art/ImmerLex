@@ -3,14 +3,14 @@ on:
   workflow_dispatch:
     inputs:
       voice:
-        description: "Голос: kk-KZ-AigulNeural, kk-KZ-DauletNeural (Azure) или amira, madi (Yandex)"
-        default: "kk-KZ-AigulNeural"
+        description: "Голос: piper:0 … piper:5 (бесплатный ISSAI), kk-KZ-AigulNeural / kk-KZ-DauletNeural (Azure), amira / madi (Yandex)"
+        default: "piper:0"
       force:
         description: "Переозвучить всё заново (1 = да)"
         default: "0"
   push:
     branches: [main]
-    paths: ["audio/kk/texts.json"]
+    paths: ["audio/kk/texts.json", "tools/tts.py"]
 permissions:
   contents: write
 jobs:
@@ -18,15 +18,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install Piper and the ISSAI Kazakh voice
+        run: |
+          pip install -q piper-tts==1.2.0
+          sudo apt-get install -y -q ffmpeg >/dev/null || true
+          mkdir -p tools/piper-model && cd tools/piper-model
+          B=https://huggingface.co/rhasspy/piper-voices/resolve/main/kk/kk_KZ/issai/high
+          curl -sSfL -o kk_KZ-issai-high.onnx $B/kk_KZ-issai-high.onnx
+          curl -sSfL -o kk_KZ-issai-high.onnx.json $B/kk_KZ-issai-high.onnx.json
       - name: Synthesize
         env:
           AZURE_TTS_KEY: ${{ secrets.AZURE_TTS_KEY }}
           AZURE_TTS_REGION: ${{ secrets.AZURE_TTS_REGION }}
           YANDEX_API_KEY: ${{ secrets.YANDEX_API_KEY }}
-          TTS_VOICE: ${{ github.event.inputs.voice }}
+          TTS_VOICE: ${{ github.event.inputs.voice || 'piper:0' }}
           TTS_FORCE: ${{ github.event.inputs.force }}
-        run: python3 tools/tts.py
+        run: set -o pipefail; python3 tools/tts.py 2>&1 | tee audio/kk/_log.txt
       - name: Commit audio
+        if: always()
         run: |
           git add audio/kk
           git diff --cached --quiet && exit 0
