@@ -30,6 +30,7 @@ hdri crosswalk ok
 hdri abandoned_tank_farm_01 ok
 hdri lebombo ok
 hdri bank_vault ok
+hdri modern_buildings_2 ok
 tex herringbone_parquet ok
 tex marble_01 ok
 tex white_plaster_02 ok
