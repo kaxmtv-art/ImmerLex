@@ -40,7 +40,11 @@ def piper(text):
     with tempfile.TemporaryDirectory() as td:
         w, m = os.path.join(td, "a.wav"), os.path.join(td, "a.mp3")
         subprocess.run(["piper", "--model", PIPER, "--speaker", spk, "--length_scale", "1.05", "--output_file", w], input=text.encode("utf-8"), check=True, capture_output=True)
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", w, "-ac", "1", "-b:a", "64k", m], check=True)
+        import shutil
+        ff = shutil.which("ffmpeg")
+        if not ff:
+            import imageio_ffmpeg; ff = imageio_ffmpeg.get_ffmpeg_exe()
+        subprocess.run([ff, "-loglevel", "error", "-y", "-i", w, "-ac", "1", "-b:a", "64k", m], check=True)
         return open(m, "rb").read()
 
 def main():

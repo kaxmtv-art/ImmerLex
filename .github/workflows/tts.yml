@@ -22,8 +22,7 @@ jobs:
         with: { python-version: "3.11" }
       - name: Install Piper and the ISSAI Kazakh voice
         run: |
-          pip install -q piper-tts==1.2.0
-          sudo apt-get install -y -q ffmpeg >/dev/null || true
+          pip install -q piper-tts==1.2.0 imageio-ffmpeg
           mkdir -p tools/piper-model && cd tools/piper-model
           B=https://huggingface.co/rhasspy/piper-voices/resolve/main/kk/kk_KZ/issai/high
           curl -sSfL -o kk_KZ-issai-high.onnx $B/kk_KZ-issai-high.onnx
