@@ -1815,7 +1815,10 @@ function openMe(){GXP=tab;prev=tab;show("me");renderMe();$("#meS").scrollTop=0}
 $("#meBk").onclick=()=>show(GXP||"home");
 $("#me").addEventListener("click",e=>{const b=e.target.closest("[data-me]");if(!b)return;
  if(b.dataset.me==="mis"){GT.from="gt";GXP="home";show("gt");startRun("mis",{p:"b"})}
- else{const blob=new Blob([JSON.stringify({app:"ImmerLex",at:new Date().toISOString(),data:Object.fromEntries(Object.entries(snap()).map(([k,v])=>{try{return[k,JSON.parse(v)]}catch(x){return[k,v]}}))},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="immerlex-progress.json";a.click()}});
+ else(async()=>{const txt=JSON.stringify({app:"ImmerLex",at:new Date().toISOString(),data:Object.fromEntries(Object.entries(snap()).map(([k,v])=>{try{return[k,JSON.parse(v)]}catch(x){return[k,v]}}))},null,1),fn="immerlex-progress.json";
+  let dl=null;try{dl=window.claude&&await claude.use("downloads")}catch(x){}
+  if(dl){try{await dl.save({filename:fn,data:txt})}catch(x){}return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=fn;a.click()})()});
 renderHX();renderGT();renderBZ();
 }
 
