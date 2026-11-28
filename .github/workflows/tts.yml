@@ -1,0 +1,34 @@
+name: Kazakh voice
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: "Голос: kk-KZ-AigulNeural, kk-KZ-DauletNeural (Azure) или amira, madi (Yandex)"
+        default: "kk-KZ-AigulNeural"
+      force:
+        description: "Переозвучить всё заново (1 = да)"
+        default: "0"
+  push:
+    branches: [main]
+    paths: ["audio/kk/texts.json"]
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Synthesize
+        env:
+          AZURE_TTS_KEY: ${{ secrets.AZURE_TTS_KEY }}
+          AZURE_TTS_REGION: ${{ secrets.AZURE_TTS_REGION }}
+          YANDEX_API_KEY: ${{ secrets.YANDEX_API_KEY }}
+          TTS_VOICE: ${{ github.event.inputs.voice }}
+          TTS_FORCE: ${{ github.event.inputs.force }}
+        run: python3 tools/tts.py
+      - name: Commit audio
+        run: |
+          git add audio/kk
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions -c user.email=actions@github.com commit -m "Казахская озвучка: аудиофайлы"
+          git push

@@ -530,8 +530,13 @@ function pick(v,code){const c=v.filter(x=>nl(x).startsWith(code.slice(0,2).toLow
  const sc=x=>(/natural|neural|online|premium|enhanced|google/i.test(x.name)?2:0)+(nl(x)===code.toLowerCase()?1:0);return c.sort((a,b)=>sc(b)-sc(a))[0]}
 const hasKk=()=>{try{return speechSynthesis.getVoices().some(v=>/^kk/i.test(v.lang))}catch(e){return false}};
 try{speechSynthesis.getVoices()}catch(e){}
+let KKA=new Set(),KKP=null;
+try{fetch("audio/kk/index.json").then(r=>r.ok?r.json():[]).then(a=>{KKA=new Set(a)}).catch(()=>{})}catch(e){}
+const kkH=t=>{t=String(t||"").trim().replace(/\s+/g," ");let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,"0")};
 function speak(txt,lg,rate,id){try{const L=lg||LANG,w=$("#wave"),rc=id&&REC[id];
+ try{if(KKP){KKP.pause();KKP=null}}catch(e){}
  if(rc){new Audio(rc).play();return}
+ if(L==="kk"&&KKA.size){const k=kkH(txt);if(KKA.has(k)){try{speechSynthesis.cancel()}catch(e){}const a=new Audio("audio/kk/"+k+".mp3");KKP=a;a.playbackRate=Math.min(2,Math.max(.5,VS||1));if(w)w.classList.add("play");a.onended=a.onerror=()=>{if(w)w.classList.remove("play")};a.play().catch(()=>{if(w)w.classList.remove("play")});return}}
  speechSynthesis.cancel();const v=speechSynthesis.getVoices();let lang={kk:"kk-KZ",ru:"ru-RU",en:"en-US"}[L],voice=pick(v,lang),t=txt;
  if(!voice&&L==="kk"){const tv=pick(v,"tr-TR");if(tv){voice=tv;lang="tr-TR";t=toTr(txt)}else{voice=pick(v,"ru-RU");lang="ru-RU"}}
  const u=new SpeechSynthesisUtterance(t);u.lang=lang;if(voice)u.voice=voice;u.rate=(rate||.9)*VS;u.pitch=1;w.classList.add("play");u.onend=()=>w.classList.remove("play");speechSynthesis.speak(u);setTimeout(()=>w.classList.remove("play"),3500)}catch(e){}}
