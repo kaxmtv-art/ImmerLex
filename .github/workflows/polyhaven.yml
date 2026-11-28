@@ -1,0 +1,22 @@
+name: 3D assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["assets3d/wanted.json", ".github/workflows/polyhaven.yml", "tools/polyhaven.py"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Catalog and download
+        run: python3 tools/polyhaven.py 2>&1 | tee assets3d/_log.txt
+      - name: Commit
+        if: always()
+        run: |
+          git add assets3d
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions -c user.email=actions@github.com commit -m "3D: Poly Haven assets"
+          git push
