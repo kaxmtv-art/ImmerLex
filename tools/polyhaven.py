@@ -1,7 +1,7 @@
 """Каталог Poly Haven (CC0) и загрузка выбранных моделей/HDRI в assets3d/.
 assets3d/wanted.json: {"models":{"id":"1k"}, "hdris":{"id":"1k"}}"""
 import json, os, urllib.request
-D = os.path.join(os.path.dirname(__file__), "..", "assets3d")
+D = os.path.join(os.path.dirname(__file__), "..", "assets3d"); os.makedirs(D, exist_ok=True)
 UA = {"User-Agent": "ImmerLex/1.0 (education app)"}
 def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=120).read()
 def js(u): return json.loads(get(u))

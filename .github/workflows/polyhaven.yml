@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Catalog and download
-        run: python3 tools/polyhaven.py 2>&1 | tee assets3d/_log.txt
+        run: mkdir -p assets3d && python3 tools/polyhaven.py 2>&1 | tee assets3d/_log.txt
       - name: Commit
         if: always()
         run: |
