@@ -46,3 +46,4 @@ tex metal_plate ok
 tex concrete_tiles ok
 extra models/CarConcept/CarConcept.glb ok
 extra models/CarConcept/LICENSE.md ok
+tfjs ml/ssdlite ok
