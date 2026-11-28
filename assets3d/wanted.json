@@ -37,5 +37,20 @@
  "extra": {
   "models/CarConcept/CarConcept.glb": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb",
   "models/CarConcept/LICENSE.md": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/LICENSE.md"
+ },
+ "textures": {
+  "herringbone_parquet": "1k",
+  "marble_01": "1k",
+  "white_plaster_02": "1k",
+  "smooth_concrete_floor": "1k",
+  "dirty_carpet": "1k",
+  "asphalt_02": "1k",
+  "sparse_grass": "1k",
+  "tiled_floor_001": "1k",
+  "american_walnut_veneer": "1k",
+  "black_walnut_veneer_01": "1k",
+  "brown_leather": "1k",
+  "metal_plate": "1k",
+  "concrete_tiles": "1k"
  }
 }
