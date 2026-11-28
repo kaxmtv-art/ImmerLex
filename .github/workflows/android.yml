@@ -2,7 +2,7 @@ name: Android build
 on:
   push:
     branches: [main]
-    paths: ["android/**", "index.html", ".github/workflows/android.yml"]
+    paths: ["android/**", "index.html", "lib/**", "assets3d/**", ".github/workflows/android.yml"]
   workflow_dispatch:
   workflow_run:
     workflows: ["Kazakh voice"]
@@ -23,6 +23,8 @@ jobs:
           mkdir -p android/app/src/main/assets/www
           cp index.html logo.svg android/app/src/main/assets/www/
           mkdir -p android/app/src/main/assets/www/audio && cp -r audio/kk android/app/src/main/assets/www/audio/
+          cp -r lib android/app/src/main/assets/www/
+          rsync -a --exclude catalog.json --exclude _log.txt assets3d android/app/src/main/assets/www/
       - name: Build release bundle
         id: build
         continue-on-error: true
