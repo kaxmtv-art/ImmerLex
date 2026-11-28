@@ -35,7 +35,7 @@ jobs:
         if: always()
         run: |
           mkdir out && cp build.log out/ || true
-          cp android/app/build/outputs/bundle/release/*.aab out/ 2>/dev/null || true
+          for f in android/app/build/outputs/bundle/release/*.aab; do [ -f "$f" ] && split -b 45m -d "$f" "out/$(basename $f).part-"; done; ls -la out
           echo "${{ steps.build.outcome }} $(git rev-parse --short HEAD)" > out/STATUS
           cd out && git init -q -b android-build && git add -A
           git -c user.name=github-actions -c user.email=actions@github.com commit -qm "build ${{ github.sha }}"
