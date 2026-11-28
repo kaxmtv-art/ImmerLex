@@ -32,7 +32,8 @@
   "crosswalk": "2k",
   "abandoned_tank_farm_01": "2k",
   "lebombo": "1k",
-  "bank_vault": "1k"
+  "bank_vault": "1k",
+  "modern_buildings_2": "2k"
  },
  "extra": {
   "models/CarConcept/CarConcept.glb": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb",
