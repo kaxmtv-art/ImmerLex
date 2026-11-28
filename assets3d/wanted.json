@@ -1,0 +1,41 @@
+{
+ "models": {
+  "modern_arm_chair_01": "1k",
+  "dining_chair_02": "1k",
+  "SchoolChair_01": "1k",
+  "metal_office_desk": "1k",
+  "classic_laptop": "1k",
+  "desk_lamp_arm_01": "1k",
+  "potted_plant_01": "1k",
+  "potted_plant_04": "1k",
+  "wall_clock": "1k",
+  "security_camera_01": "1k",
+  "drawer_cabinet": "1k",
+  "Sofa_01": "1k",
+  "crowbar_01": "1k",
+  "office_notepads": "1k",
+  "binder_notebook": "1k",
+  "clipboard": "1k",
+  "stationery_supplies": "1k",
+  "modern_ceiling_lamp_01": "1k",
+  "fancy_picture_frame_01": "1k",
+  "Barrel_01": "1k",
+  "barrel_03": "1k",
+  "concrete_road_barrier": "1k",
+  "street_lamp_01": "1k",
+  "fire_hydrant": "1k",
+  "utility_box_01": "1k",
+  "book_encyclopedia_set_01": "1k",
+  "modern_wooden_cabinet": "1k"
+ },
+ "hdris": {
+  "crosswalk": "2k",
+  "abandoned_tank_farm_01": "2k",
+  "lebombo": "1k",
+  "bank_vault": "1k"
+ },
+ "extra": {
+  "models/CarConcept/CarConcept.glb": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb",
+  "models/CarConcept/LICENSE.md": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/LICENSE.md"
+ }
+}
