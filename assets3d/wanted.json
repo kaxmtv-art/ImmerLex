@@ -53,5 +53,8 @@
   "brown_leather": "1k",
   "metal_plate": "1k",
   "concrete_tiles": "1k"
+ },
+ "tfjs": {
+  "ml/ssdlite": "https://storage.googleapis.com/tfjs-models/savedmodel/ssdlite_mobilenet_v2/"
  }
 }

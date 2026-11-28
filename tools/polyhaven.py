@@ -45,3 +45,13 @@ for rel, url in want.get("extra", {}).items():
         if not os.path.exists(p): save(p, get(url))
         print("extra", rel, "ok")
     except Exception as e: print("extra", rel, "FAIL", e)
+
+for rel, base in want.get("tfjs", {}).items():
+    try:
+        mj = get(base + "model.json"); save(os.path.join(D, rel, "model.json"), mj)
+        for grp in json.loads(mj).get("weightsManifest", []):
+            for pth in grp["paths"]:
+                p = os.path.join(D, rel, pth)
+                if not os.path.exists(p): save(p, get(base + pth))
+        print("tfjs", rel, "ok")
+    except Exception as e: print("tfjs", rel, "FAIL", e)
